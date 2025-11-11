@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "concurrently \"npm run dev --prefix client\" \"npm run dev --prefix server\"",
+    "dev": "concurrently --names \"前端,后端\" --prefix-colors \"cyan,yellow\" \"npm run dev --prefix client\" \"npm run dev --prefix server\"",
     "dev:client": "npm run dev --prefix client",
     "dev:server": "npm run dev --prefix server",
     "build": "npm run build --prefix client && npm run build --prefix server",
@@ -12,7 +12,9 @@
     "start:server": "npm start --prefix server",
     "test": "npm test --prefix client && npm test --prefix server",
     "test:client": "npm test --prefix client",
-    "lint": "npm run lint --prefix client"
+    "lint": "npm run lint --prefix client",
+    "type-check": "npm run type-check --prefix client",
+    "clean": "rm -rf client/dist server/dist"
   },
   "devDependencies": {
     "concurrently": "^8.2.2"
