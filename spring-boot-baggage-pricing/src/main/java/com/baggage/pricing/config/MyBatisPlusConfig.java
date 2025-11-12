@@ -11,7 +11,7 @@ import org.springframework.context.annotation.Configuration;
  * MyBatis-Plus配置类
  */
 @Configuration
-@MapperScan("com.baggage.pricing.repository")
+@MapperScan({"com.baggage.pricing.repository", "com.baggage.pricing.mapper"})
 public class MyBatisPlusConfig {
 
     /**

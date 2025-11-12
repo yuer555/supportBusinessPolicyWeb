@@ -29,7 +29,7 @@
 
 - **后端框架**: Spring Boot 3.1
 - **数据库**: MySQL 8.0
-- **ORM**: Spring Data JPA
+- **ORM**: mybatis-plus
 - **构建工具**: Maven
 - **Java版本**: Java 17
 

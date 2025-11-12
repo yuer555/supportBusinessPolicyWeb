@@ -1,5 +1,50 @@
-node_modules
-dist
-.env
-.DS_Store
+# 日志文件
+logs/
 *.log
+
+# PID 文件
+.pids/
+*.pid
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+server/.env
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Spring Boot
+spring-boot-baggage-pricing/target/
+spring-boot-baggage-pricing/.mvn/
+spring-boot-baggage-pricing/mvnw
+spring-boot-baggage-pricing/mvnw.cmd
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build outputs
+dist/
+build/
+*.class
+
+# Docker volumes
+mysql_data/
+
+# 临时文件
+*.tmp
+.cache/
