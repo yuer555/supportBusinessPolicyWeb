@@ -4,6 +4,59 @@
 
 本目录包含行李计价系统重构的数据库迁移脚本。
 
+## ⚠️ 重要: 字符集配置
+
+### 问题说明
+
+如果遇到中文乱码问题,通常是由于 MySQL 客户端连接时字符集不匹配导致。数据在数据库中实际是正确的 UTF-8 编码,但客户端读取时使用了错误的字符集。
+
+### 解决方案
+
+#### 方案 1: Spring Boot 连接配置 (已配置)
+
+`application.properties` 已包含正确的字符集配置:
+```properties
+spring.datasource.url=jdbc:mysql://localhost:3306/baggage_pricing?useUnicode=true&characterEncoding=UTF-8&useSSL=false&serverTimezone=Asia/Shanghai
+spring.datasource.hikari.connection-init-sql=SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci
+```
+
+**重启 Spring Boot 应用生效**
+
+#### 方案 2: MySQL 命令行指定字符集
+
+```bash
+# 使用正确的字符集连接
+mysql -u root -proot baggage_pricing --default-character-set=utf8mb4
+
+# 查询数据验证
+SELECT id, route, cabin_class, description FROM baggage_pricing_rule LIMIT 3;
+```
+
+#### 方案 3: Docker 容器执行
+
+```bash
+docker exec mysql-baggage mysql -u root -proot baggage_pricing --default-character-set=utf8mb4 -e "SELECT * FROM baggage_pricing_rule LIMIT 3;"
+```
+
+### 验证字符集
+
+```sql
+-- 查看数据库字符集
+SHOW CREATE DATABASE baggage_pricing;
+
+-- 查看表字符集
+SHOW CREATE TABLE baggage_pricing_rule;
+
+-- 查看当前连接字符集
+SHOW VARIABLES LIKE 'character_set%';
+```
+
+**正确的配置应该是**:
+- `character_set_client`: utf8mb4
+- `character_set_connection`: utf8mb4
+- `character_set_results`: utf8mb4
+- `character_set_database`: utf8mb4
+
 ## 迁移脚本
 
 - `V1__create_baggage_pricing_tables.sql` - 创建新表结构(简化设计)

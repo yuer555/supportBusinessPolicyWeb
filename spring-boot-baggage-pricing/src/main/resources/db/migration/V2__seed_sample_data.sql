@@ -5,8 +5,10 @@
 -- ========================================
 
 -- 清空现有数据(如果有)
-DELETE FROM baggage_limit;
-DELETE FROM baggage_pricing_rule;
+SET FOREIGN_KEY_CHECKS = 0;
+TRUNCATE TABLE baggage_limit;
+TRUNCATE TABLE baggage_pricing_rule;
+SET FOREIGN_KEY_CHECKS = 1;
 
 -- ========================================
 -- 插入示例规则
