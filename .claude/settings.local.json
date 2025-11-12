@@ -6,7 +6,8 @@
       "Bash(cd:*)",
       "Bash(cat:*)",
       "Bash(.specify/scripts/bash/check-prerequisites.sh:*)",
-      "Bash(docker exec:*)"
+      "Bash(docker exec:*)",
+      "Bash(npm run dev:client:*)"
     ],
     "deny": [],
     "ask": []

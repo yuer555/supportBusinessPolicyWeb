@@ -14,95 +14,99 @@
         :rules="formRules"
         label-width="120px"
         :disabled="mode === 'view'"
+        class="detail-form"
       >
         <!-- 基本信息 -->
-        <el-divider content-position="left">基本信息</el-divider>
+        <div class="form-section">
+          <div class="section-title">基本信息</div>
 
-        <el-form-item label="航线" prop="route">
-          <el-input
-            v-model="formData.route"
-            placeholder="如: PEK-SHA (起始地-目的地)"
-            @input="handleRouteInput"
-            style="width: 300px"
-          />
-          <span class="form-tip">使用IATA三字代码,如: PEK-SHA, BJS-NYC</span>
-        </el-form-item>
+          <el-form-item label="航线" prop="route">
+            <el-input
+              v-model="formData.route"
+              placeholder="如: PEK-SHA (起始地-目的地)"
+              @input="handleRouteInput"
+              class="form-input-md"
+            />
+            <span class="form-tip">使用IATA三字代码,如: PEK-SHA, BJS-NYC</span>
+          </el-form-item>
 
-        <el-form-item label="舱位" prop="cabinClass">
-          <el-select v-model="formData.cabinClass" placeholder="请选择舱位" style="width: 300px">
+          <el-form-item label="舱位" prop="cabinClass">
+            <el-select v-model="formData.cabinClass" placeholder="请选择舱位" class="form-input-md">
             <el-option label="经济舱" value="经济舱" />
-            <el-option label="商务舱" value="商务舱" />
-            <el-option label="头等舱" value="头等舱" />
-          </el-select>
-        </el-form-item>
+              <el-option label="商务舱" value="商务舱" />
+              <el-option label="头等舱" value="头等舱" />
+            </el-select>
+          </el-form-item>
 
-        <el-form-item label="基础价格" prop="basePrice">
-          <el-input-number
-            v-model="formData.basePrice"
-            :min="0"
-            :precision="2"
-            :step="10"
-            style="width: 200px"
-          />
-        </el-form-item>
+          <el-form-item label="基础价格" prop="basePrice">
+            <el-input-number
+              v-model="formData.basePrice"
+              :min="0"
+              :precision="2"
+              :step="10"
+              class="form-input-md"
+              />
+          </el-form-item>
 
-        <el-form-item label="货币" prop="currency">
-          <el-select v-model="formData.currency" placeholder="请选择货币" style="width: 200px">
+          <el-form-item label="货币" prop="currency">
+            <el-select v-model="formData.currency" placeholder="请选择货币" class="form-input-date">
             <el-option label="人民币 (CNY)" value="CNY" />
-            <el-option label="美元 (USD)" value="USD" />
-            <el-option label="欧元 (EUR)" value="EUR" />
-          </el-select>
+              <el-option label="美元 (USD)" value="USD" />
+              <el-option label="欧元 (EUR)" value="EUR" />
+            </el-select>
+          </el-form-item>
+
+          <el-form-item label="生效日期" prop="effectiveDate">
+            <el-date-picker
+              v-model="formData.effectiveDate"
+              type="date"
+              placeholder="选择生效日期"
+              format="YYYY-MM-DD"
+              value-format="YYYY-MM-DD"
+              class="form-input-date"
+              />
+          </el-form-item>
+
+          <el-form-item label="失效日期">
+            <el-date-picker
+              v-model="formData.expiryDate"
+              type="date"
+              placeholder="留空表示永久有效"
+              format="YYYY-MM-DD"
+              value-format="YYYY-MM-DD"
+              class="form-input-date"
+            />
         </el-form-item>
 
-        <el-form-item label="生效日期" prop="effectiveDate">
-          <el-date-picker
-            v-model="formData.effectiveDate"
-            type="date"
-            placeholder="选择生效日期"
-            format="YYYY-MM-DD"
-            value-format="YYYY-MM-DD"
-            style="width: 200px"
-          />
-        </el-form-item>
-
-        <el-form-item label="失效日期">
-          <el-date-picker
-            v-model="formData.expiryDate"
-            type="date"
-            placeholder="留空表示永久有效"
-            format="YYYY-MM-DD"
-            value-format="YYYY-MM-DD"
-            style="width: 200px"
-          />
-        </el-form-item>
-
-        <el-form-item label="规则描述">
-          <el-input
-            v-model="formData.description"
-            type="textarea"
-            :rows="3"
-            placeholder="可选,输入规则的详细说明"
-            style="width: 500px"
-          />
-        </el-form-item>
+          <el-form-item label="规则描述">
+            <el-input
+              v-model="formData.description"
+              type="textarea"
+              :rows="3"
+              placeholder="可选,输入规则的详细说明"
+              class="form-input-lg"
+            />
+          </el-form-item>
+        </div>
 
         <!-- 件数限制 -->
-        <el-divider content-position="left">
-          件数限制 (PIECE)
-          <el-button
-            v-if="mode !== 'view'"
-            type="primary"
-            size="small"
-            @click="addPieceLimit"
-            style="margin-left: 20px"
-          >
-            添加件数限制
-          </el-button>
-        </el-divider>
+        <div class="form-section">
+          <div class="section-title">
+            件数限制 (PIECE)
+            <el-button
+              v-if="mode !== 'view'"
+              type="primary"
+              size="small"
+              @click="addPieceLimit"
+              style="margin-left: 20px"
+            >
+              添加件数限制
+            </el-button>
+          </div>
 
         <el-table :data="pieceLimits" border style="margin-bottom: 20px">
           <el-table-column label="件数" width="150">
-            <template #default="{ row, $index }">
+            <template #default="{ row }">
               <el-input-number
                 v-model="row.limitValue"
                 :min="1"
@@ -146,20 +150,22 @@
             </template>
           </el-table-column>
         </el-table>
+        </div>
 
         <!-- 重量限制 -->
-        <el-divider content-position="left">
-          重量限制 (WEIGHT)
-          <el-button
-            v-if="mode !== 'view'"
-            type="primary"
-            size="small"
-            @click="addWeightLimit"
-            style="margin-left: 20px"
-          >
-            添加重量限制
-          </el-button>
-        </el-divider>
+        <div class="form-section">
+          <div class="section-title">
+            重量限制 (WEIGHT)
+            <el-button
+              v-if="mode !== 'view'"
+              type="primary"
+              size="small"
+              @click="addWeightLimit"
+              style="margin-left: 20px"
+            >
+              添加重量限制
+            </el-button>
+          </div>
 
         <el-table :data="weightLimits" border style="margin-bottom: 20px">
           <el-table-column label="重量上限 (kg)" width="150">
@@ -220,13 +226,14 @@
             </template>
           </el-table-column>
         </el-table>
+        </div>
 
         <!-- 操作按钮 -->
-        <el-form-item v-if="mode !== 'view'">
-          <el-button type="primary" @click="handleSubmit" :loading="loading">
+        <el-form-item v-if="mode !== 'view'" class="form-actions">
+          <el-button type="primary" size="large" @click="handleSubmit" :loading="loading">
             {{ mode === 'create' ? '创建' : '更新' }}
           </el-button>
-          <el-button @click="handleBack">取消</el-button>
+          <el-button size="large" @click="handleBack">取消</el-button>
         </el-form-item>
       </el-form>
     </el-card>
@@ -436,16 +443,87 @@ onMounted(() => {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  font-size: 18px;
+  font-weight: 500;
 }
 
+/* 表单样式 */
+.detail-form {
+  margin-top: 20px;
+}
+
+/* 分组样式 */
+.form-section {
+  margin-bottom: 32px;
+  padding: 20px;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #303133;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #409eff;
+}
+
+/* 输入框统一宽度 */
+.form-input-md {
+  width: 300px;
+}
+
+.form-input-lg {
+  width: 600px;
+}
+
+.form-input-date {
+  width: 200px;
+}
+
+/* 提示文案 */
 .form-tip {
-  margin-left: 10px;
+  display: block;
+  margin-top: 8px;
   font-size: 12px;
   color: #909399;
+  line-height: 1.6;
 }
 
-:deep(.el-divider__text) {
-  font-weight: bold;
-  font-size: 16px;
+.form-tip-block {
+  margin-top: 12px;
+  padding: 12px;
+  background-color: #f0f9ff;
+  border-left: 3px solid #409eff;
+  border-radius: 4px;
+}
+
+.form-tip-block p {
+  margin: 6px 0;
+  font-size: 13px;
+  color: #606266;
+  line-height: 1.6;
+}
+
+.form-tip-block strong {
+  color: #303133;
+}
+
+/* 按钮组 */
+.form-actions {
+  margin-top: 40px;
+  padding-top: 20px;
+  border-top: 1px solid #dcdfe6;
+}
+
+.form-actions :deep(.el-form-item__content) {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}
+
+.form-actions .el-button {
+  min-width: 120px;
 }
 </style>
