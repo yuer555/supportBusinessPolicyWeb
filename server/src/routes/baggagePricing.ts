@@ -10,7 +10,7 @@
  */
 
 import express, { Request, Response } from 'express';
-import axios, { AxiosError } from 'axios';
+import axios from 'axios';
 import type {
   BaggagePricingRule,
   BaggagePricingQueryParams,
@@ -31,8 +31,8 @@ const API_TIMEOUT = parseInt(process.env.API_TIMEOUT || '10000', 10); // 默认 
 function handleProxyError(error: any, res: Response): void {
   console.error('Proxy Error:', error.message);
 
-  if (axios.isAxiosError(error)) {
-    const axiosError = error as AxiosError<SpringBootErrorResponse>;
+  if (error.response || error.request) {
+    const axiosError = error as any;
 
     if (axiosError.response) {
       // Spring Boot 返回了错误响应 (4xx, 5xx)
@@ -45,7 +45,7 @@ function handleProxyError(error: any, res: Response): void {
 
       // 处理验证错误 (400 Bad Request)
       if (status === 400 && data.errors && Array.isArray(data.errors)) {
-        errorResponse.errors = data.errors.map(err => ({
+        errorResponse.errors = data.errors.map((err: any) => ({
           field: err.field,
           message: err.defaultMessage || err.field
         }));
@@ -199,15 +199,15 @@ router.get('/baggage-pricing/health', async (req: Request, res: Response) => {
     const response = await apiClient.get('/actuator/health', { timeout: 3000 });
     res.json({
       proxy: 'ok',
-      backend: response.data.status || 'ok',
+      backend: (response.data as any)?.status || 'ok',
       backendUrl: SPRING_BOOT_BASE_URL
     });
-  } catch (error) {
+  } catch (error: any) {
     res.status(503).json({
       proxy: 'ok',
       backend: 'unavailable',
       backendUrl: SPRING_BOOT_BASE_URL,
-      error: axios.isAxiosError(error) ? error.message : '未知错误'
+      error: error.message || '未知错误'
     });
   }
 });

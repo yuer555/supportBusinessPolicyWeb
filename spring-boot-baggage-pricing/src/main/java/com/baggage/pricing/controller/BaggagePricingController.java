@@ -12,7 +12,7 @@ import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/baggage-pricing")
+@RequestMapping("/api/baggage-pricing-old")
 @CrossOrigin(origins = "*")
 public class BaggagePricingController {
 
